@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Redirecting...</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      text-align: center;
+      margin-top: 50px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 8px 14px;
+      background: #007bff;
+      color: white;
+      text-decoration: none;
+      border-radius: 3px;
+      font-size: 14px;
+    }
+    .btn:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <p id="message">Checking your location...</p>
+  <a href="http://homeremodelzone.com" id="redirectBtn" class="btn" style="display:none;">Start the Adventure!</a>
+
+  <script>
+    fetch("https://ipapi.co/json/")
+      .then(res => res.json())
+      .then(data => {
+        if (data.country_code === "US") {
+          document.getElementById("message").innerText = "Fasten Your Seatbelt—Your Adventure Is Loading!";
+          document.getElementById("redirectBtn").style.display = "inline-block";
+        } else {
+          document.getElementById("message").innerHTML = "<h2>Access Restricted</h2><p>This page is only available in the USA.</p>";
+        }
+      })
+      .catch(err => {
+        document.getElementById("message").innerText = "Error checking location.";
+      });
+  </script>
+</body>
+</html>
